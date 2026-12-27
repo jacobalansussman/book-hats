@@ -1,5 +1,9 @@
-import Book.Scalars
-import Book.Strict
+module
+
+public import Book.Scalars
+public import Book.Strict
+
+@[expose] public section
 
 /-! An explicit convex interpolant of the scaled deficit.
 The scaling by the dimension keeps all supporting lines integral. -/

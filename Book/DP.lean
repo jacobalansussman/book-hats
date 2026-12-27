@@ -1,3 +1,8 @@
+module
+
+
+@[expose] public section
+
 /-! A numerical checker for a finite projection lower bound. This file
 uses Lean's core library only, so that it can be compiled separately. -/
 namespace Book.DP

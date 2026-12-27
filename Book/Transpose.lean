@@ -1,4 +1,8 @@
-import Book.Stack
+module
+
+public import Book.Stack
+
+@[expose] public section
 
 namespace Book.Iso
 open Finset
@@ -95,7 +99,6 @@ theorem projection (k : ℕ) (hk : 1 ≤ k) (P : Family k) : proj k P.card ≤ c
     let i : I d := 0
     have h := allStacks d (axis P i) (fun b => (part P i b).card) (views P i).card
       (fun b _ => part_le P i b)
-    dsimp only at h
     rw [part_sum] at h
     rw [slice_cost P i]
     apply h.trans

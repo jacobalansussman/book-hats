@@ -1,4 +1,8 @@
-import Book.Game
+module
+
+public import Book.Game
+
+@[expose] public section
 
 /-! The recursive ordinary family, its proper coloring, and the uniform
 upper bound for every number of pages. -/
@@ -156,7 +160,7 @@ theorem ordered_ne {x : Row k} (hx : x ∈ W k)
   have wj := W_range hx j
   have hj : j.val ≠ 0 := by omega
   have hj' : x j < k := by omega
-  simp only [paint,hj,false_and,if_false]
+  simp only [paint,hj,false_and,ite_false]
   split
   next h =>
     rcases lt_trichotomy j.val 2 with hl|he|hg

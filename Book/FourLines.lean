@@ -1,4 +1,9 @@
-import Book.Exact
+module
+
+public import Book.Exact
+
+@[expose] public section
+
 namespace Book.Iso
 open Finset
 set_option maxHeartbeats 3000000

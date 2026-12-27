@@ -1,5 +1,10 @@
-import Book.Finite
-import Book.DP
+module
+
+public import Book.Finite
+public import Book.DP
+
+@[expose] public section
+
 namespace Book
 
 def tab (d N : ℕ) := ((List.range (N+1)).map (proj d)).toArray

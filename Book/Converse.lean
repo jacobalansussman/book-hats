@@ -1,4 +1,8 @@
-import Book.Classification
+module
+
+public import Book.Classification
+
+@[expose] public section
 
 /-! Intrinsic form of the cube and layer criterion. The equality of
 views says that every layer point projects into the base. -/

@@ -1,7 +1,11 @@
-import Book.Reduction
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Zify
+module
+
+public import Book.Reduction
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Zify
+
+@[expose] public section
 
 /-! Uniform two-slice argument. All sizes here are in numbers of tuples.
 The natural scaling is w = d+1. No differentiation is used. -/

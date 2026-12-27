@@ -1,4 +1,9 @@
-import Book.Fill
+module
+
+public import Book.Fill
+
+@[expose] public section
+
 /-! The projection recurrence for arbitrary stacks of layers.
 The induction is arithmetic, with no choice of a coordinate order on tuples. -/
 namespace Book.Iso
@@ -73,7 +78,6 @@ theorem compress (ih : Stack d) (hb : 0 < b) (hj : j ≤ d)
   obtain ⟨h,r,hr,he,hm,hh⟩ := gather hc hp0 hw
   obtain ⟨l,z,hl,hz,heq,hcost⟩ := normalize hc he (b:=b) rfl hr
   have h1 := ih s (fun i => f i-B) (p-B) (fun i hi => Nat.sub_le_sub_right (hf i hi) _)
-  dsimp only at h1
   have h2 : (∑ i ∈ s, min (f i) B) + (∑ i ∈ s, (f i-B)) = ∑ i ∈ s, f i := by
     rw [← sum_add_distrib]
     exact sum_congr rfl fun i _ => by omega
@@ -93,7 +97,7 @@ theorem compress (ih : Stack d) (hb : 0 < b) (hj : j ≤ d)
 
 theorem short (ih : Stack d) (p : ℕ) : Short (d+1) p := by
   induction p using Nat.strong_induction_on with
-  | h p ip =>
+  | ind p ip =>
     intro α s f hf height
     by_cases hsmall : p ≤ 1
     · have hm := height 1 (by simpa using hsmall)

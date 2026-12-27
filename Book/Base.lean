@@ -1,13 +1,17 @@
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Spine tuples, their visible slots and Hall deficiency. A zero in the
 hidden coordinate is a placeholder. Its location is part of the slot. -/

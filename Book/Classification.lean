@@ -1,4 +1,9 @@
-import Book.SharpThree
+module
+
+public import Book.SharpThree
+
+@[expose] public section
+
 namespace Book
 open Finset
 

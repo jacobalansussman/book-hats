@@ -1,4 +1,9 @@
-import Book.Polygon
+module
+
+public import Book.Polygon
+
+@[expose] public section
+
 namespace Book.Iso
 noncomputable section
 variable {d j t u b : ℕ}

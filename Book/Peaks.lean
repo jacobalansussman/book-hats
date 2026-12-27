@@ -1,4 +1,8 @@
-import Book.Exact
+module
+
+public import Book.Exact
+
+@[expose] public section
 
 /-! Short certificates that bound every deficit on an initial interval. -/
 namespace Book.Iso

@@ -1,4 +1,8 @@
-import Book.Threshold
+module
+
+public import Book.Threshold
+
+@[expose] public section
 
 /-! Integer comparisons for the interpolation window. Only polynomial
 inequalities are used to compare consecutive exponential ratios. -/

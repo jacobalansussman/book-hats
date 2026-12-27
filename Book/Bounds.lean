@@ -1,5 +1,9 @@
-import Book.Envelope
-import Book.Rigidity
+module
+
+public import Book.Envelope
+public import Book.Rigidity
+
+@[expose] public section
 
 /-! Small-dimensional envelope certificates and the assembly of the
 uniform proof. None of the external mathematical inputs is declared as an axiom. -/

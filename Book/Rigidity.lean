@@ -1,4 +1,8 @@
-import Book.Reduction
+module
+
+public import Book.Reduction
+
+@[expose] public section
 
 /-! Equality decomposes a minimum ordinary obstruction into a closed cube
 and a lower-dimensional minimum. The numerical strictness and extremal

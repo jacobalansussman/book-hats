@@ -1,6 +1,11 @@
-import Mathlib.Tactic.Zify
-import Book.Colors
-import Book.Build
+module
+
+public import Mathlib.Tactic.Zify
+public import Book.Colors
+public import Book.Build
+
+@[expose] public section
+
 open Finset
 namespace Book
 
@@ -64,9 +69,9 @@ theorem from_cert {P : Family 3} (h : Critical P) (i : Fin 3) {m u : ℕ}
     rw [layer_card] at hsq
     by_cases hg : G b
     · have hL := h1 (t b) (f b) (part_le _ _ _) h5 hsq
-      rw [if_pos hg]
+      rw [ite_eq_left hg]
       omega
-    · rw [if_neg hg,Nat.add_zero]
+    · rw [ite_eq_right hg,Nat.add_zero]
       exact h3 (t b) (f b) (h2 _ (le_of_not_gt hg)) h5 hsq
   have hsum := sum_le_sum he
   rw [sum_add_distrib,ht,sum_const,smul_eq_mul,sum_add_distrib,sum_add_distrib,

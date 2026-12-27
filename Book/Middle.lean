@@ -1,4 +1,9 @@
-import Book.Peaks
+module
+
+public import Book.Peaks
+
+@[expose] public section
+
 namespace Book.Iso
 set_option maxHeartbeats 1800000
 

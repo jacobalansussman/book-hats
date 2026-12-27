@@ -1,4 +1,9 @@
-import Book.Table
+module
+
+public import Book.Table
+
+@[expose] public section
+
 open Finset
 namespace Book.DP
 variable {b c n t j : ℕ} {f g o : Array ℕ}
@@ -12,7 +17,7 @@ theorem row_succ (o : Array ℕ) (b c n : ℕ) :
 
 theorem row_size (o : Array ℕ) (b c n : ℕ) : (row o b c n).size = n+1 := by
   induction n with
-  | zero => rfl
+  | zero => simp [row, Nat.fold_zero]
   | succ n ih => rw [row_succ,Array.size_push,ih]
 
 theorem row_prefix (o : Array ℕ) (b c : ℕ) (ht : t ≤ j) (hj : j ≤ n) :
@@ -24,11 +29,11 @@ theorem row_prefix (o : Array ℕ) (b c : ℕ) (ht : t ≤ j) (hj : j ≤ n) :
     · rw [he]
     rw [row_succ, ← ih (by omega)]
     simp only [atN,Array.getD_eq_getD_getElem?,Array.getElem?_push,row_size,
-      if_neg (show t ≠ n+1 by omega)]
+      ite_eq_right (show t ≠ n+1 by omega)]
 
 theorem row_zero (o : Array ℕ) (b c n : ℕ) : atN (row o b c n) 0 = 0 := by
   rw [row_prefix o b c (le_refl 0) (Nat.zero_le n)]
-  rfl
+  simp [atN, row, Nat.fold_zero, Array.getD]
 
 theorem row_formula (o : Array ℕ) (hb : 0 < b) (c : ℕ) (ht : 0 < t) (hn : t ≤ n) :
     atN (row o b c n) t =
@@ -38,7 +43,7 @@ theorem row_formula (o : Array ℕ) (hb : 0 < b) (c : ℕ) (ht : 0 < t) (hn : t 
   | succ i =>
     rw [row_prefix o b c (le_refl _) hn, row_succ]
     unfold atN
-    rw [Array.getD_eq_getD_getElem?,Array.getElem?_push, row_size, if_pos rfl]
+    rw [Array.getD_eq_getD_getElem?,Array.getElem?_push, row_size, ite_eq_left rfl]
     simp only [Option.getD_some]
     change (if b ≤ i+1 then min (atN o (i+1)) (atN (row o b c i) (i+1-b)+c)
       else atN o (i+1)) = _
@@ -55,7 +60,7 @@ theorem run_succ (f g : Array ℕ) (n l : ℕ) :
 
 theorem run_zero (f g : Array ℕ) (n b : ℕ) : atN (run f g n b).1 0 = 0 := by
   cases b with
-  | zero => rfl
+  | zero => simp [atN, run, Nat.fold_zero, Array.getD]
   | succ l => rw [run_succ]; exact row_zero _ _ _ _
 
 theorem run_le (f g : Array ℕ) (b : ℕ) (h : t ≤ n) :
@@ -76,7 +81,7 @@ theorem run_insert (f g : Array ℕ) (hb : 0 < b) (ht : t+b ≤ n) :
   | succ b =>
     rw [run_succ]
     change atN (row _ (b+1) _ n) (t+(b+1)) ≤ atN (row _ (b+1) _ n) t + _
-    rw [row_formula _ (by omega) _ (by omega) ht, if_pos (by omega), Nat.add_sub_cancel]
+    rw [row_formula _ (by omega) _ (by omega) ht, ite_eq_left (by omega), Nat.add_sub_cancel]
     exact min_le_right _ _
 
 theorem run_bound (f g : Array ℕ) (n b : ℕ) (A : Finset ℕ) (w : ℕ → ℕ)
@@ -94,7 +99,6 @@ theorem run_bound (f g : Array ℕ) (n b : ℕ) (A : Finset ℕ) (w : ℕ → �
       · obtain ⟨i,hi,hi'⟩ := he
         have he1 := sum_erase_add A w hi
         have he2 := sum_erase_add A (fun z => atN f (w z)) hi
-        dsimp only at he2
         rw [hi'] at he1 he2
         have hr := recH _ (erase_ssubset hi)
           (fun z hz => hw z (mem_erase.mp hz).2) (by omega)

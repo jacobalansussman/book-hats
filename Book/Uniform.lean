@@ -1,4 +1,8 @@
-import Book.Majorant
+module
+
+public import Book.Majorant
+
+@[expose] public section
 
 /-! Building the majorant at all admissible sizes. -/
 namespace Book.Iso

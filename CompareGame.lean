@@ -1,4 +1,8 @@
-import Book
+module
+
+public import Book
+
+@[expose] public section
 
 /- A separate problem statement. Its spine inputs are indexed only by the
 other spines. Every color is a member of the palette. -/

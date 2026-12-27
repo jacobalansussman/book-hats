@@ -1,5 +1,9 @@
-import Book.Four
-import Book.Middle
+module
+
+public import Book.Four
+public import Book.Middle
+
+@[expose] public section
 
 /-! The final statements. No argument supplies external mathematics
 or a finite Boolean check. All the proofs are kernel proofs. -/

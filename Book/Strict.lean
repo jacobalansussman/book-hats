@@ -1,4 +1,8 @@
-import Book.Threshold
+module
+
+public import Book.Threshold
+
+@[expose] public section
 
 /-! Strictness by descending through the last transferred face.
 The numerical argument needs no real powers or logarithms. -/
@@ -35,7 +39,7 @@ theorem by_last (hk : 2 ≤ k)
       exact h y x hl hx (by omega)
   intro x
   induction x using Nat.strong_induction_on with
-  | h x ih =>
+  | ind x ih =>
     intro y hxy hy he
     have hm : 0 < M (d+1) := by rw [M];positivity
     obtain ⟨u,v,hu,hv,hp,heq,hcost,ht⟩ :=

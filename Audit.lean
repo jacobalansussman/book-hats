@@ -1,4 +1,8 @@
-import Book
+module
+
+public import Book
+
+@[expose] public section
 
 /-! This audit prints both the statement and the dependency list. -/
 #print Book.valid

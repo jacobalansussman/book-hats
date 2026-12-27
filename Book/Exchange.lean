@@ -1,4 +1,9 @@
-import Book.Boxes
+module
+
+public import Book.Boxes
+
+@[expose] public section
+
 /-! Numerical transfer for two layers, after Lev and Rudnev, Lemma 1.
 Moving mass toward the next balanced box never increases the cost. -/
 namespace Book.Iso
@@ -23,7 +28,7 @@ theorem weak (h : StrictSub d) : Sub d := by
 
 theorem taller (h : Sub d) (ht : 0 < t) : proj d t < proj (d+1) t := by
   induction t using Nat.strong_induction_on with
-  | h t ih =>
+  | ind t ih =>
     by_cases e : t = 1
     · simp [e]
     obtain ⟨b,j,hb,hj,hl,hr⟩ := prev d (show 1 < t by omega)
@@ -80,7 +85,7 @@ theorem spread_succ (hs : Sub d) (he : Spread d) : Spread (d+1) := by
       exact hh y x hxy p h hx (by omega)
   intro x
   induction x using Nat.strong_induction_on with
-  | h x ih =>
+  | ind x ih =>
     intro y hxy p hp hy h
     rcases hy.eq_or_lt with rfl|hy
     · simp [add_comm]
@@ -107,7 +112,7 @@ theorem sub_succ (hs : Sub d) (he : Spread (d+1)) : StrictSub (d+1) := by
     · rw [Nat.add_comm x y,Nat.add_comm (proj _ x)]; exact hh y x hy hxy
   intro x
   induction x using Nat.strong_induction_on with
-  | h x ih =>
+  | ind x ih =>
     intro y hx hxy
     obtain ⟨a,i,ha,hi,h1,h2⟩ := next d (show 0 < y by omega)
     by_cases h : x+y ≤ (a+1)*V d a i

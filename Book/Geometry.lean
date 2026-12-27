@@ -1,4 +1,9 @@
-import Book.Colors
+module
+
+public import Book.Colors
+
+@[expose] public section
+
 open Finset
 namespace Book
 variable {k : ℕ}

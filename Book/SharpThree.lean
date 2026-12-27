@@ -1,4 +1,9 @@
-import Book.Rigidity
+module
+
+public import Book.Rigidity
+
+@[expose] public section
+
 open Finset
 namespace Book
 

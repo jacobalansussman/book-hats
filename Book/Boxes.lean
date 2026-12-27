@@ -1,4 +1,8 @@
-import Book.Projection
+module
+
+public import Book.Projection
+
+@[expose] public section
 
 /-! Balanced boxes and the recurrence at *both* endpoints. -/
 namespace Book
@@ -80,8 +84,8 @@ theorem root_ok {n a : ℕ} (ha : a ≤ b) (hn : b ≤ n+a)
   | succ n ih =>
     rw [rootLoop]
     rcases ha.eq_or_lt with rfl|hlt
-    · rw [if_neg (not_le.mpr h')]
-    · rw [if_pos ((Nat.pow_le_pow_left hlt d).trans h)]
+    · rw [ite_eq_right (not_le.mpr h')]
+    · rw [ite_eq_left ((Nat.pow_le_pow_left hlt d).trans h)]
       exact ih hlt (by omega)
 
 theorem box_ok {n a : ℕ} (hb : 0 < b) (hj : j < d) (ha : a ≤ j) (hn : j ≤ n+a)
@@ -91,8 +95,8 @@ theorem box_ok {n a : ℕ} (hb : 0 < b) (hj : j < d) (ha : a ≤ j) (hn : j ≤ 
   | succ n ih =>
     rw [boxLoop]
     rcases ha.eq_or_lt with rfl|hlt
-    · rw [if_neg (not_le.mpr h')]
-    · rw [if_pos ((Vmono hb hlt hj.le).trans h)]
+    · rw [ite_eq_right (not_le.mpr h')]
+    · rw [ite_eq_left ((Vmono hb hlt hj.le).trans h)]
       exact ih hlt (by omega)
 
 theorem inside (hb : 0 < b) (hj : j ≤ d) (hl : V (d+1) b j ≤ t)
@@ -110,7 +114,7 @@ theorem inside (hb : 0 < b) (hj : j ≤ d) (hl : V (d+1) b j ≤ t)
     rw [hj']
     simp [proj,area,ht.ne',Nat.div_self hb]
   | succ d =>
-    simp only [proj, if_neg ht.ne',hr',hl', area, V]
+    simp only [proj, ite_eq_right ht.ne',hr',hl', area, V]
 
 
 theorem box_eq (hb : 0 < b) (hj : j ≤ d) :
@@ -138,8 +142,8 @@ theorem step (hb : 0 < b) (hj : j ≤ d) (hr : r ≤ V d b j) :
 theorem next (d : ℕ) (ht : 0 < t) : ∃ b j, 0 < b ∧ j ≤ d ∧ b * V d b j ≤ t ∧
     t < (b+1) * V d b j := by
   let b := Nat.findGreatest (fun i => i^(d+1) ≤ t) t
-  have h1 : 1 ≤ b := Nat.le_findGreatest ht (by simpa using ht)
-  have h2 : b^(d+1) ≤ t := Nat.findGreatest_spec (P:=fun i => i^(d+1) ≤ t) ht (by simpa using ht)
+  have h1 : 1 ≤ b := Nat.le_findGreatest ht (by simpa using (show 1 ≤ t from ht))
+  have h2 : b^(d+1) ≤ t := Nat.findGreatest_spec (P:=fun i => i^(d+1) ≤ t) ht (by simpa using (show 1 ≤ t from ht))
   have h3 : t < (b+1)^(d+1) := by
     by_contra! hh
     have hle : b+1 ≤ t := (Nat.le_self_pow (by omega : d+1 ≠ 0) _).trans hh

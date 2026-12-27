@@ -1,4 +1,9 @@
-import Book.Exchange
+module
+
+public import Book.Exchange
+
+@[expose] public section
+
 /-! Slicing a numerical initial segment. The layers have a common
 rectangular cap. Transposition will only need their sizes. -/
 namespace Book.Iso

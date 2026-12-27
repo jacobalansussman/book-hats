@@ -1,4 +1,8 @@
-import Book.Base
+module
+
+public import Book.Base
+
+@[expose] public section
 
 /-! Hall's condition and both directions of the eventual game reduction.
 An output outside the palette acts as a pass. Replacing passes by zero

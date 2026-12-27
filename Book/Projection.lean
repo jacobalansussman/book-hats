@@ -1,4 +1,9 @@
-import Book.Knapsack
+module
+
+public import Book.Knapsack
+
+@[expose] public section
+
 namespace Book
 open Finset
 variable {d : ℕ}
@@ -68,14 +73,14 @@ theorem unclip {d m t : ℕ} (hm : m ≤ limit)
     Possible d (proj d) (proj (d+1)) m t := by
   have ht := h.2.1.trans hm
   have hu : m-t ≤ limit := by omega
-  simpa only [Possible,clipped,if_pos ht,if_pos hu] using h
+  simpa only [Possible,clipped,ite_eq_left ht,ite_eq_left hu] using h
 
 theorem clip_four (h : FourTable (proj 3) (proj 4)) : FourTable (clipped 3) (clipped 4) := by
   intro m p A t hr hs ht hp
   have hm : m ≤ limit := (Nat.le_add_right m 8).trans
     (hr.2.trans (by decide : C 4 ≤ limit))
   have hx : ∀ b ∈ A, proj 3 (t b) = clipped 3 (t b) := fun b hb =>
-    (if_pos ((ht b hb).1.2.1.trans hm)).symm
+    (ite_eq_left ((ht b hb).1.2.1.trans hm)).symm
   apply h _ _ _ _ hr hs (fun b hb => ⟨unclip hm (ht b hb).1, (ht b hb).2⟩)
   rwa [sum_congr rfl hx]
 
@@ -90,8 +95,8 @@ theorem clip_budget (he : C (d+1) ≤ limit+2*(d+1))
     have hm := hl _ hr
     have h4 := h.pair _ _ _ _ hr ⟨unclip hm ht.1,ht.2⟩
       ⟨unclip hm hv.1,hv.2⟩ h1 h2 h3
-    simp only [clipped,if_pos (show t ≤ limit by omega),if_pos (show u ≤ limit by omega),
-      if_pos (show m-t-u ≤ limit by omega)]
+    simp only [clipped,ite_eq_left (show t ≤ limit by omega),ite_eq_left (show u ≤ limit by omega),
+      ite_eq_left (show m-t-u ≤ limit by omega)]
     exact h4
 
 theorem finite_extremal {k : ℕ} (o : Ordinary k (clipped k))

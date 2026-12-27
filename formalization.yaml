@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: Proper hat guessing on book graphs
+  description: For every fixed number k of spines at least three, the largest winning palette on a
+    book graph eventually has size 1 + k² + ∑ j^j, summing from 1 to k. This bounds every page count.
+    The development characterizes all minimum proper obstructions and excludes Cartesian boxes.
+  authors:
+  - Jacob Sussman
+  license: Apache-2.0
+  responsible_maintainers:
+  - Jacob Sussman
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C57
+  - 05C35
+  - 05D05
+sources:
+- title: Proper hat guessing on book graphs
+  authors:
+  - Jacob Sussman
+  relationship: formalizes
+  type: paper
+  location: https://github.com/jacobalansussman/book-hats/blob/40b077d2e0cd24db61a3d02637c6b90d2282612b/paper/BookHats.pdf
+  note: Theorems 1.1, 1.2 and Corollary 1.3. The manuscript and original Lean development were produced
+    together.
+  license: Apache-2.0
+  author_endorsement: participated
+- title: Proper hat-guessing on two-spine book graphs
+  authors:
+  - Y. Zhai
+  type: paper
+  relationship: background
+  location: https://arxiv.org/abs/2607.25274v3
+- title: Hat guessing with proper colorings
+  authors:
+  - S. Adriaensen
+  - P. Bentley
+  - A. Bishnoi
+  - W. Cames van Batenburg
+  - M. Kreiger
+  - L. van der Kuil
+  - S. Mandal
+  - A. Ramachandran
+  - J. Tuite
+  type: paper
+  relationship: background
+  location: https://arxiv.org/abs/2603.04909v3
+- title: Hat guessing on books and windmills
+  authors:
+  - X. He
+  - Y. Ido
+  - B. Przybocki
+  type: paper
+  relationship: background
+  location: https://doi.org/10.37236/10098
+- title: Minimising the sum of projections of a finite set
+  authors:
+  - V. F. Lev
+  - M. Rudnev
+  type: paper
+  relationship: background
+  location: https://doi.org/10.1007/s00454-018-9975-2
+- title: Finite dynamical systems, hat games, and coding theory
+  authors:
+  - M. Gadouleau
+  type: paper
+  relationship: background
+  location: https://doi.org/10.1137/15M1044758
+- title: On representatives of subsets
+  authors:
+  - P. Hall
+  type: paper
+  relationship: background
+  location: https://doi.org/10.1112/jlms/s1-10.37.26
+related_formalizations:
+- id: https://github.com/jacobalansussman/book-hats/tree/40b077d2e0cd24db61a3d02637c6b90d2282612b
+  relationship: builds-on
+  note: Original Lean 4.24.0 development accompanying Appendix B. This submission ports it to Lean
+    4.37.1 and adds a separate Challenge.
+status:
+  scope: Theorems 1.1 and 1.2 and Corollary 1.3. The threshold page count is existential. Theorem
+    1.4 on two spines and the independent numerical programs are outside the formal proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI Codex
+    framework: ChatGPT and Codex with Lean 4 and Mathlib
+    tool_setup: ChatGPT generated the mathematical arguments, manuscript, formalization and computational
+      checks. Codex reviewed the statements and proof package, made local manuscript corrections and
+      ported the proofs to the Lean module system.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Hosted models and local Lean builds
+    prompting_notes: Jacob Sussman initiated and directed the project and requested independent checks
+      and publication preparation.
+  spend_usd: not tracked
+  notes: The original proofs and programs are AI-generated. The port updates module visibility and
+    proof steps for Lean 4.37.1.
+fidelity:
+  divergences: The internal game uses a masked coordinate and natural-number guesses. The palette
+    and neighbor-only theorems recover the stated result. The formal projection inequality is proved
+    internally. No assertion about the two-spine cases is included.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Checked the paper against the formal statements, rebuilt the original Lean sources, replayed
+    the original Book library, ran the numerical checks, then compiled the port and audited its ten
+    results. No independent human review is claimed here.
+alignment:
+  namespace: Book and VisibleGame
+  statements:
+  - source: Theorem 1.1
+    lean: Book.proper_book
+    module: Book.Verified
+    status: proved
+    note: For at least three spines the displayed palette eventually wins, and every larger palette
+      loses for every page count. Guesses are palette elements.
+  - source: Theorem 1.1
+    lean: Book.book_formula
+    module: Book.Verified
+    status: proved
+    note: The eventual maximum is the explicit sum in the natural-number encoding of guesses.
+  - source: Theorem 1.1
+    lean: Book.book_value
+    module: Book.Verified
+    status: proved
+    note: The same eventual maximum is expressed by the recurrence for C.
+  - source: Theorem 1.2
+    lean: Book.obstruction_lower
+    module: Book.Verified
+    status: proved
+    note: Every proper deficient family costs at least C, counting both tuples and distinct colors.
+  - source: Theorem 1.2
+    lean: Book.book_sizes
+    module: Book.Verified
+    status: proved
+    note: At this cost the family has exactly M tuples and the square of the spine count in distinct
+      colors.
+  - source: Theorem 1.2
+    lean: Book.book_shape
+    module: Book.Verified
+    status: proved
+    note: Optimality is equivalent to the disjoint cube and extra layer conditions, including reuse
+      of a color outside the layer support.
+  - source: Theorem 1.2
+    lean: Book.book_nested
+    module: Book.Verified
+    status: proved
+    note: The extra layer of a proper minimizer decomposes recursively.
+  - source: Corollary 1.3
+    lean: Book.book_no_box
+    module: Book.Verified
+    status: proved
+    note: A proper minimizer cannot equal the product of its coordinate projections.
+  - source: Theorem 1.2
+    lean: Book.Iso.nested
+    module: Book.Exact
+    status: proved
+    note: Even allowing repeated entries, a deficient family of size M in dimension at least two admits
+      the recursive decomposition.
+  - source: Theorem 1.1
+    lean: VisibleGame.main_result
+    module: CompareGame
+    status: proved
+    note: The uniform upper bound and eventual equality hold when a spine sees only the other spines
+      and the pages.
+acknowledgements: Lean and Mathlib contributors. The listed background papers supply the game, matching
+  and projection context. The manuscript identifies the contributions of ChatGPT.

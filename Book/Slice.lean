@@ -1,4 +1,9 @@
-import Book.Base
+module
+
+public import Book.Base
+
+@[expose] public section
+
 open Finset
 namespace Book
 variable {k d : ℕ}
@@ -28,7 +33,7 @@ theorem part_sum (P : Family k) (i : Fin k) :
 
 theorem split_card (P : Family k) (i : Fin k) (b : ℕ) :
     (part P i b).card + (rest P i b).card = P.card :=
-  filter_card_add_filter_neg_card_eq_card (s := P) (fun x => x i = b)
+  card_filter_add_card_filter_not (s := P) (fun x => x i = b)
 
 theorem part_pos {P : Family k} {i : Fin k} {b : ℕ} (hb : b ∈ axis P i) :
     0 < (part P i b).card := by

@@ -1,4 +1,9 @@
-import Book.Bounds
+module
+
+public import Book.Bounds
+
+@[expose] public section
+
 open Finset
 namespace Book
 
@@ -98,12 +103,11 @@ theorem scan_sound (m p l : ℕ) (t : ℕ → ℕ) (fuel : ℕ)
       change 33 ≤ t b at hx
       have ht' := sum_erase_add A t hb
       have hf := sum_erase_add A (fun z => proj 3 (t z)) hb
-      dsimp only at hf
       have hpos : r ≠ 0 := by omega
-      rw [scan, if_neg hpos,List.all_eq_true] at hs
+      rw [scan, ite_eq_right hpos,List.all_eq_true] at hs
       have htest := hs (t b) (List.mem_range'_1.mpr (by omega))
       have hcond : max top (t b) + proj 3 (t b) < c := by omega
-      simp only [get_entry hxm, if_pos (And.intro hvalid hcond)] at htest
+      simp only [get_entry hxm, ite_eq_left (And.intro hvalid hcond)] at htest
       have hl' := card_erase_add_one hb
       have recH := ih (A.erase b) (r-t b) (t b) (c-proj 3 (t b)) (max top (t b)) (t b::L)
         htest (by omega) (by omega) (by simp only [List.length_cons]; omega)

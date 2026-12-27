@@ -1,5 +1,10 @@
-import Book.Geometry
-import Book.Three
+module
+
+public import Book.Geometry
+public import Book.Three
+
+@[expose] public section
+
 open Finset
 namespace Book
 

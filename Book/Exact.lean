@@ -1,5 +1,10 @@
-import Book.Uniform
-import Book.Converse
+module
+
+public import Book.Uniform
+public import Book.Converse
+
+@[expose] public section
+
 /-! Equality from the two numerical faces alone. No finite tests occur
 in this module. -/
 namespace Book.Iso

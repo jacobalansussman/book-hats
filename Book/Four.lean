@@ -1,4 +1,8 @@
-import Book.FourLines
+module
+
+public import Book.FourLines
+
+@[expose] public section
 
 /-! Twenty-nine pairs of affine bounds replace the enumeration of
 partitions. Each pair covers an interval of the number of views. -/
@@ -139,8 +143,8 @@ theorem four_table : FourTable (proj 3) (proj 4) := by
     · have hgap := of_decide_eq_true (every_get (every_get gap4 hm (hf he)) h39 h61)
       exact ((not_le.mpr (hs b hb).1.2.2) hgap).elim
     by_cases hg : G b
-    · rw [if_pos hg];omega
-    · rw [if_neg hg,Nat.add_zero]
+    · rw [ite_eq_left hg];omega
+    · rw [ite_eq_right hg,Nat.add_zero]
       exact hv ((le_of_not_gt hg).trans (Nat.mul_le_mul_left _ phi))
   have h := sum_le_sum hline
   rw [sum_add_distrib,← mul_sum,ht,sum_const,smul_eq_mul,sum_add_distrib,sum_add_distrib,

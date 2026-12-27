@@ -1,4 +1,9 @@
-import Book.Slice
+module
+
+public import Book.Slice
+
+@[expose] public section
+
 open Finset
 namespace Book
 variable {k : ℕ}

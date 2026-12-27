@@ -1,1 +1,5 @@
-import Book.Verified
+module
+
+public import Book.Verified
+
+@[expose] public section

@@ -1,4 +1,8 @@
-import Book.Transpose
+module
+
+public import Book.Transpose
+
+@[expose] public section
 
 namespace Book.Iso
 open Finset

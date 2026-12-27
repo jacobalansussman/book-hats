@@ -1,4 +1,9 @@
-import Book.Numerical
+module
+
+public import Book.Numerical
+
+@[expose] public section
+
 namespace Book
 
 /-- A decidable quantified range with a proof of its interpretation. -/

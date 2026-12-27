@@ -1,0 +1,22 @@
+3 0 3 3
+3 1 4 3
+3 2 2 3
+3 3 4 3
+4 0 4 4
+4 1 10 4
+4 2 5 4
+4 3 8 4
+4 4 17 4
+4 5 51 3
+4 6 102 3
+4 7 121 3
+4 8 124 3
+5 289 304 571 321 495 16 71 103 125
+6 3414 3438 7156 3450 6093 16 681 713 1296
+all integral polygon bounds through 117649 for k 7
+all integral polygon bounds through 2097152 for k 8
+Figure 1 33 9 [9, 11, 12]
+pages 6 colors 9 profiles 11 minimum 15 capacity 14 minimizers [(1, 1, 1, 1, 1, 1)]
+pages 7 colors 10 profiles 15 minimum 19 capacity 16 minimizers [(1, 1, 1, 1, 1, 1, 1)]
+pages 8 colors 11 profiles 22 minimum 24 capacity 18 minimizers [(1, 1, 1, 1, 1, 1, 1, 1)]
+pages 9 colors 11 profiles 30 minimum 20 capacity 18 minimizers [(1, 1, 1, 1, 1, 1, 1, 1, 1)]
